@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta Río Guayas VR — Guayaquil en Miniatura</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF2DF',
+            tealbrand: '#0A3642',
+            skybrand: '#29A9E0',
+            iguana: '#5BBF2A',
+            papagayo: '#E84D3D',
+            machin: '#B8743B'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .filter-none { filter: none; }
+    .filter-golden { filter: sepia(0.28) saturate(1.45) brightness(1.06) contrast(1.05); }
+    .filter-sepia { filter: sepia(0.88) contrast(1.12) brightness(0.95); }
+    .filter-night { filter: brightness(0.68) contrast(1.25) saturate(1.25) hue-rotate(195deg); }
+    @keyframes flashAnim {
+      0% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+    .flash-active { animation: flashAnim 0.45s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-cream text-tealbrand font-sans antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-tealbrand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-display font-bold text-lg sm:text-xl text-tealbrand">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-tealbrand text-white text-lg shadow-sm">🌴</span>
+        <span>GUAYAQUIL <span class="text-skybrand">EN MINIATURA</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-tealbrand/80">
+        <a href="#route" class="hover:text-tealbrand transition" data-i18n="nav_route">The Route</a>
+        <a href="#booklet" class="hover:text-tealbrand transition" data-i18n="nav_booklet">Digital Booklet</a>
+        <a href="#guayapops" class="hover:text-tealbrand transition" data-i18n="nav_guayapops">Guayapops</a>
+        <a href="#features" class="hover:text-tealbrand transition" data-i18n="nav_features">Photoshoot & Quiz</a>
+        <a href="#pricing" class="hover:text-tealbrand transition" data-i18n="nav_pricing">Packages</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="inline-flex rounded-full bg-tealbrand/10 p-1 text-xs font-bold">
+          <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-1 rounded-full bg-tealbrand text-white transition">EN</button>
+          <button id="btn-es" onclick="setLang('es')" class="px-2.5 py-1 rounded-full text-tealbrand hover:bg-tealbrand/10 transition">ES</button>
+        </div>
+        <button onclick="openModal('p1')" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-tealbrand text-white text-sm font-bold hover:bg-tealbrand/90 transition shadow-sm" data-i18n="nav_cta">
+          Get VR Pass
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative overflow-hidden py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-skybrand/15 text-tealbrand text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-iguana animate-pulse"></span>
+          <span data-i18n="hero_badge">VR Simulation • Río Guayas Route</span>
+        </span>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-tealbrand" data-i18n="hero_title">
+          Experience the Río Guayas Route in Virtual Reality.
+        </h1>
+
+        <p class="text-base sm:text-lg text-tealbrand/80 max-w-xl leading-relaxed" data-i18n="hero_subtitle">
+          Unlock a complete digital package featuring Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana—complete with an illustrated tourist booklet, collectible Guayapops, custom photoshoots, and a final quiz.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#pricing" class="px-6 py-3.5 rounded-full bg-tealbrand text-white font-bold text-sm sm:text-base shadow-lg shadow-tealbrand/20 hover:scale-[1.02] transition" data-i18n="hero_cta_primary">
+            Get the Digital Package
+          </a>
+          <a href="#features" class="px-6 py-3.5 rounded-full bg-white text-tealbrand border border-tealbrand/15 font-bold text-sm sm:text-base hover:bg-white/80 transition flex items-center gap-2">
+            <span>▶</span>
+            <span data-i18n="hero_cta_secondary">Try Interactive Demo</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm font-semibold text-tealbrand/80">
+          <span class="flex items-center gap-1.5"><span class="text-iguana font-bold">✓</span> <span data-i18n="trust_1">3 Iconic Routes</span></span>
+          <span class="flex items-center gap-1.5"><span class="text-iguana font-bold">✓</span> <span data-i18n="trust_2">Digital Booklet Included</span></span>
+          <span class="flex items-center gap-1.5"><span class="text-iguana font-bold">✓</span> <span data-i18n="trust_3">Photoshoot + Filters</span></span>
+          <span class="flex items-center gap-1.5"><span class="text-iguana font-bold">✓</span> <span data-i18n="trust_4">End-of-Tour Quiz</span></span>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL (Illustrated SVG + Auto-Upgrade to images/la-rotonda.jpg) -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-gradient-to-b from-skybrand/40 via-skybrand/15 to-cream">
+          <!-- Built-in Vector Scene of Hemiciclo de la Rotonda & Guayas River -->
+          <svg viewBox="0 0 800 600" class="absolute inset-0 w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6EC6ED"/>
+                <stop offset="65%" stop-color="#D4F0FA"/>
+                <stop offset="100%" stop-color="#FDF2DF"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#skyGrad)"/>
+            <!-- Soft Clouds -->
+            <circle cx="160" cy="110" r="45" fill="#fff" opacity="0.7"/>
+            <circle cx="205" cy="115" r="55" fill="#fff" opacity="0.75"/>
+            <circle cx="640" cy="95" r="40" fill="#fff" opacity="0.65"/>
+            <!-- River Water -->
+            <rect y="430" width="800" height="170" fill="#29A9E0" opacity="0.28"/>
+            <path d="M0 445 Q 200 430 400 445 T 800 445 L 800 600 L 0 600 Z" fill="#0A3642" opacity="0.12"/>
+            <!-- Plaza Base -->
+            <ellipse cx="400" cy="485" rx="310" ry="70" fill="#EAE0D0"/>
+            <ellipse cx="400" cy="475" rx="260" ry="52" fill="#FFFFFF"/>
+            <!-- La Rotonda Columns -->
+            <g fill="#F8F5EE" stroke="#D5CBB8" stroke-width="2">
+              <rect x="210" y="210" width="38" height="225" rx="4"/>
+              <rect x="552" y="210" width="38" height="225" rx="4"/>
+              <path d="M240 235 Q 400 185 560 235 L 560 258 Q 400 212 240 258 Z" fill="#FFFDF8"/>
+              <rect x="268" y="250" width="16" height="175"/>
+              <rect x="310" y="238" width="16" height="187"/>
+              <rect x="355" y="230" width="16" height="195"/>
+              <rect x="429" y="230" width="16" height="195"/>
+              <rect x="474" y="238" width="16" height="187"/>
+              <rect x="516" y="250" width="16" height="175"/>
+            </g>
+            <!-- Central Monument Pedestal & Statues Silhouette -->
+            <rect x="368" y="375" width="64" height="75" rx="4" fill="#E6DEC8"/>
+            <g fill="#0A3642">
+              <circle cx="390" cy="308" r="11"/>
+              <rect x="380" y="320" width="20" height="55" rx="6"/>
+              <circle cx="412" cy="310" r="11"/>
+              <rect x="402" y="322" width="20" height="53" rx="6"/>
+            </g>
+            <!-- Palm Trees -->
+            <g fill="#5BBF2A" opacity="0.85">
+              <circle cx="125" cy="340" r="38"/>
+              <circle cx="680" cy="345" r="42"/>
+            </g>
+            <rect x="120" y="365" width="10" height="85" fill="#7C5836"/>
+            <rect x="675" y="370" width="10" height="85" fill="#7C5836"/>
+          </svg>
+
+          <!-- Real Photo Auto-Overlay (if user puts images/la-rotonda.jpg) -->
+          <img src="images/la-rotonda.jpg" alt="Hemiciclo de la Rotonda, Malecón 2000" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+
+          <!-- Floating VR HUD -->
+          <div class="absolute z-20 top-4 left-4 bg-white/95 backdrop-blur px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-2 text-xs font-bold">
+            <span>📍</span>
+            <span data-i18n="hero_hud_stop">Hemiciclo de la Rotonda • Malecón 2000</span>
+          </div>
+
+          <div class="hidden sm:flex absolute z-20 top-4 right-4 bg-papagayo text-white px-3 py-1.5 rounded-full text-xs font-bold shadow items-center gap-1.5">
+            <span>📸</span>
+            <span data-i18n="hero_hud_cam">Photoshoot Ready</span>
+          </div>
+
+          <div class="absolute z-20 bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-tealbrand/95 text-white p-3.5 rounded-2xl shadow-xl border border-white/15 flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-iguana/25 flex items-center justify-center text-2xl shrink-0">🦎</div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-skybrand font-bold" data-i18n="hero_hud_pop">Guayapop Highlight</p>
+              <p class="text-xs leading-snug text-white/90" data-i18n="hero_hud_text">
+                "Welcome to Malecón 2000! Snap a photo here or explore the museums along the river."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DIGITAL BOOKLET HIGHLIGHT -->
+  <section id="booklet" class="py-14 bg-white border-y border-tealbrand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto max-w-sm rounded-3xl bg-gradient-to-br from-tealbrand to-[#134E5E] text-white p-7 shadow-2xl border-4 border-cream">
+          <div class="flex items-center justify-between text-xs font-bold text-skybrand uppercase tracking-wider mb-6">
+            <span data-i18n="booklet_tag">Included With Package</span>
+            <span>📖 PDF + Interactive</span>
+          </div>
+          <h3 class="font-display text-3xl font-bold leading-tight mb-3" data-i18n="booklet_cover_t">
+            Río Guayas Route Official Booklet
+          </h3>
+          <p class="text-sm text-white/80 mb-6" data-i18n="booklet_cover_d">
+            Your curated illustrated guide to every monument, museum, and exhibition along all 3 routes.
+          </p>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+            <div class="bg-white/10 rounded-xl p-2.5">🏛️<br>Malecón 2000</div>
+            <div class="bg-white/10 rounded-xl p-2.5">🎨<br>Las Peñas</div>
+            <div class="bg-white/10 rounded-xl p-2.5">🗼<br>Cerro Santa Ana</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-skybrand" data-i18n="booklet_eyebrow">Unlock Upon Purchase</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold" data-i18n="booklet_title">
+          Includes a Curated Digital Booklet of Guayaquil’s Top Landmarks
+        </h2>
+        <p class="text-tealbrand/80 text-base leading-relaxed" data-i18n="booklet_desc">
+          Once you purchase the digital package, you immediately unlock our companion booklet showcasing the most significant tourist spots, museums, and exhibitions across Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana—designed to guide your VR journey and help you ace the final quiz.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+          <div class="flex items-start gap-3 bg-cream p-4 rounded-2xl">
+            <span class="text-xl">🗺️</span>
+            <div>
+              <p class="font-bold" data-i18n="bk_f1_t">Stop-by-Stop Route Maps</p>
+              <p class="text-tealbrand/75 text-xs mt-0.5" data-i18n="bk_f1_d">Never miss a museum, exhibition, or hidden plaza.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-cream p-4 rounded-2xl">
+            <span class="text-xl">🏛️</span>
+            <div>
+              <p class="font-bold" data-i18n="bk_f2_t">Cultural & Historical Notes</p>
+              <p class="text-tealbrand/75 text-xs mt-0.5" data-i18n="bk_f2_d">Quick-read stories behind each iconic monument.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MEET THE GUAYAPOPS -->
+  <section id="guayapops" class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-skybrand" data-i18n="guaya_eyebrow">Guayaquil en Miniatura</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold" data-i18n="guaya_title">Accompanied by Small "Guayapops"</h2>
+        <p class="text-tealbrand/75 text-sm sm:text-base" data-i18n="guaya_subtitle">
+          Three miniature native companions pop up along every route to highlight museums, share fun facts, and join your virtual photoshoots.
+        </p>
+      </div>
+
+      <!-- Optional full banner image if provided in images/guayapops.png -->
+      <div class="max-w-4xl mx-auto mb-10 rounded-3xl overflow-hidden shadow-md border border-tealbrand/10">
+        <img src="images/guayapops.png" alt="Guayaquil en Miniatura: Iguana, Papagayo, Mono Machín" class="w-full h-auto object-cover" onerror="this.parentElement.remove()">
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Iguana -->
+        <div class="rounded-3xl p-6 bg-white border border-iguana/30 shadow-sm hover:shadow-md transition text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-iguana/15 flex items-center justify-center text-4xl mb-4 mx-auto sm:mx-0">🦎</div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold" data-i18n="m1_name">Iggy the iguana</h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-iguana/20 text-tealbrand self-center sm:self-auto">Malecón 2000</span>
+          </div>
+          <p class="text-sm text-tealbrand/80 leading-relaxed" data-i18n="m1_desc">
+            Highlights riverfront landmarks like Paseo de los Presidentes, La Rotonda, La Perla, and Museo en Miniatura.
+          </p>
+        </div>
+
+        <!-- Papagayo -->
+        <div class="rounded-3xl p-6 bg-white border border-papagayo/30 shadow-sm hover:shadow-md transition text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-papagayo/15 flex items-center justify-center text-4xl mb-4 mx-auto sm:mx-0">🦜</div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold" data-i18n="m2_name">Paco the papagayo</h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-papagayo/15 text-tealbrand self-center sm:self-auto">Las Peñas</span>
+          </div>
+          <p class="text-sm text-tealbrand/80 leading-relaxed" data-i18n="m2_desc">
+            Guides you along Numa Pompilio Llona Street's open-air art galleries, colorful wooden homes, and exhibitions.
+          </p>
+        </div>
+
+        <!-- Mono Machín -->
+        <div class="rounded-3xl p-6 bg-white border border-machin/30 shadow-sm hover:shadow-md transition text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-machin/20 flex items-center justify-center text-4xl mb-4 mx-auto sm:mx-0">🐒</div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="font-display text-xl font-bold" data-i18n="m3_name">Machi the mono machín</h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-machin/20 text-tealbrand self-center sm:self-auto">Cerro Santa Ana</span>
+          </div>
+          <p class="text-sm text-tealbrand/80 leading-relaxed" data-i18n="m3_desc">
+            Leads you up the 444 steps to Museo Naval "El Fortín", hilltop chapels, and the 360° summit at El Faro.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE 3-PART RÍO GUAYAS ROUTE -->
+  <section id="route" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-skybrand" data-i18n="route_eyebrow">Three Iconic Destinations</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold" data-i18n="route_title">Explore the Río Guayas Route</h2>
+        <p class="text-tealbrand/75 text-sm sm:text-base" data-i18n="route_subtitle">
+          Select each route segment below to preview the representative landmarks, museums, and exhibitions.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <button onclick="showRoute('malecon')" id="tab-malecon" class="route-tab px-5 py-2.5 rounded-full font-bold text-sm bg-tealbrand text-white shadow transition" data-i18n="tab_1">
+          1. Malecón 2000
+        </button>
+        <button onclick="showRoute('penas')" id="tab-penas" class="route-tab px-5 py-2.5 rounded-full font-bold text-sm bg-cream text-tealbrand border border-tealbrand/15 hover:bg-cream/70 transition" data-i18n="tab_2">
+          2. Numa Pompilio Llona St.
+        </button>
+        <button onclick="showRoute('cerro')" id="tab-cerro" class="route-tab px-5 py-2.5 rounded-full font-bold text-sm bg-cream text-tealbrand border border-tealbrand/15 hover:bg-cream/70 transition" data-i18n="tab_3">
+          3. Cerro Santa Ana
+        </button>
+      </div>
+
+      <!-- PANEL 1: MALECÓN 2000 -->
+      <div id="panel-malecon" class="route-panel bg-cream rounded-3xl p-6 sm:p-8 shadow-sm border border-tealbrand/10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <!-- Card 1: La Perla -->
+          <div class="col-span-2 rounded-2xl overflow-hidden aspect-[16/9] relative bg-gradient-to-r from-skybrand/35 to-tealbrand/20">
+            <svg viewBox="0 0 600 320" class="absolute inset-0 w-full h-full">
+              <rect width="600" height="320" fill="#D4EFFA"/>
+              <rect y="230" width="600" height="90" fill="#E5A97C" opacity="0.4"/>
+              <circle cx="300" cy="145" r="95" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+              <circle cx="300" cy="145" r="70" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="300" cy="145" r="16" fill="#E84D3D"/>
+              <line x1="300" y1="145" x2="250" y2="255" stroke="#FFF" stroke-width="7"/>
+              <line x1="300" y1="145" x2="350" y2="255" stroke="#FFF" stroke-width="7"/>
+            </svg>
+            <img src="images/la-perla.jpg" alt="La Perla Malecón 2000" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+            <span class="absolute z-20 bottom-2.5 left-2.5 bg-tealbrand/90 text-white text-xs font-bold px-2.5 py-1 rounded-lg">🎡 La Perla</span>
+          </div>
+          <!-- Card 2: Paseo de los Presidentes -->
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] relative bg-skybrand/20">
+            <svg viewBox="0 0 320 240" class="absolute inset-0 w-full h-full">
+              <rect width="320" height="240" fill="#CBEAF8"/>
+              <rect y="165" width="320" height="75" fill="#C96B4B" opacity="0.5"/>
+              <rect x="205" y="45" width="48" height="125" fill="#0A3642" opacity="0.7"/>
+              <polygon points="195,45 265,30 265,55 195,55" fill="#FDF2DF"/>
+              <rect x="95" y="105" width="22" height="75" fill="#0A3642"/>
+              <circle cx="106" cy="92" r="10" fill="#0A3642"/>
+            </svg>
+            <img src="images/paseo-presidentes.jpg" alt="Paseo de los Presidentes" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+            <span class="absolute z-20 bottom-2 left-2 bg-tealbrand/90 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">🗿 Paseo de los Presidentes</span>
+          </div>
+          <!-- Card 3: La Rotonda -->
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] relative bg-skybrand/20">
+            <svg viewBox="0 0 320 240" class="absolute inset-0 w-full h-full">
+              <rect width="320" height="240" fill="#D9F1FC"/>
+              <ellipse cx="160" cy="195" rx="120" ry="25" fill="#FFF"/>
+              <rect x="75" y="85" width="18" height="105" fill="#F8F5EE"/>
+              <rect x="227" y="85" width="18" height="105" fill="#F8F5EE"/>
+              <path d="M90 95 Q 160 70 230 95" stroke="#FFF" stroke-width="10" fill="none"/>
+              <rect x="148" y="125" width="24" height="60" fill="#0A3642"/>
+            </svg>
+            <img src="images/la-rotonda.jpg" alt="Hemiciclo de la Rotonda" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+            <span class="absolute z-20 bottom-2 left-2 bg-tealbrand/90 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">🏛️ La Rotonda</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold" data-i18n="r1_heading">Malecón 2000 Waterfront</h3>
+          <p class="text-sm sm:text-base text-tealbrand/80" data-i18n="r1_intro">
+            Stroll along Guayaquil's 2.5 km riverside boardwalk packed with monuments, museums, and panoramic river views.
+          </p>
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-iguana/20 text-tealbrand font-bold flex items-center justify-center shrink-0">1</span>
+              <div><strong data-i18n="r1_s1_t">Paseo de los Presidentes & Torre Mirador:</strong> <span class="text-tealbrand/75" data-i18n="r1_s1_d">Bronze presidential statues and an elevated lookout tower over the Guayas River.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-iguana/20 text-tealbrand font-bold flex items-center justify-center shrink-0">2</span>
+              <div><strong data-i18n="r1_s2_t">Hemiciclo de la Rotonda:</strong> <span class="text-tealbrand/75" data-i18n="r1_s2_d">Marble colonnade commemorating the 1822 Bolívar & San Martín meeting.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-iguana/20 text-tealbrand font-bold flex items-center justify-center shrink-0">3</span>
+              <div><strong data-i18n="r1_s3_t">Museo en Miniatura & MAAC:</strong> <span class="text-tealbrand/75" data-i18n="r1_s3_d">Historical dioramas of Guayaquil plus pre-Columbian & contemporary art exhibitions.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-iguana/20 text-tealbrand font-bold flex items-center justify-center shrink-0">4</span>
+              <div><strong data-i18n="r1_s4_t">La Perla Observation Wheel:</strong> <span class="text-tealbrand/75" data-i18n="r1_s4_d">Enjoy a virtual ride 57 meters above the waterfront.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANEL 2: LAS PEÑAS -->
+      <div id="panel-penas" class="route-panel hidden bg-cream rounded-3xl p-6 sm:p-8 shadow-sm border border-tealbrand/10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden aspect-[16/10] relative bg-gradient-to-br from-papagayo/20 via-white to-skybrand/20 border border-papagayo/20">
+            <svg viewBox="0 0 600 375" class="absolute inset-0 w-full h-full">
+              <rect width="600" height="375" fill="#FCE8DF"/>
+              <rect y="280" width="600" height="95" fill="#9E978E" opacity="0.45"/>
+              <!-- Colorful Colonial Wooden Casonas -->
+              <rect x="65" y="120" width="120" height="165" fill="#E84D3D" rx="4"/>
+              <polygon points="55,120 125,65 195,120" fill="#8C3327"/>
+              <rect x="88" y="150" width="28" height="45" fill="#FFF"/>
+              <rect x="135" y="150" width="28" height="45" fill="#FFF"/>
+              <rect x="200" y="100" width="135" height="185" fill="#29A9E0" rx="4"/>
+              <polygon points="190,100 268,45 345,100" fill="#0A3642"/>
+              <rect x="225" y="135" width="32" height="50" fill="#FFF"/>
+              <rect x="278" y="135" width="32" height="50" fill="#FFF"/>
+              <rect x="350" y="130" width="130" height="155" fill="#F4B942" rx="4"/>
+              <polygon points="340,130 415,75 490,130" fill="#B8743B"/>
+              <rect x="375" y="160" width="28" height="45" fill="#FFF"/>
+              <rect x="425" y="160" width="28" height="45" fill="#FFF"/>
+            </svg>
+            <img src="images/las-penas.jpg" alt="Calle Numa Pompilio Llona, Las Peñas" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+            <span class="absolute z-20 bottom-3 left-3 bg-tealbrand/90 text-white text-xs font-bold px-3 py-1 rounded-lg">🎨 Barrio Las Peñas</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold" data-i18n="r2_heading">Numa Pompilio Llona Street (Las Peñas)</h3>
+          <p class="text-sm sm:text-base text-tealbrand/80" data-i18n="r2_intro">
+            Step into Guayaquil's oldest and most artistic neighborhood, rebuilt after the Great Fire by master ship carpenters.
+          </p>
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-papagayo/20 text-tealbrand font-bold flex items-center justify-center shrink-0">1</span>
+              <div><strong data-i18n="r2_s1_t">Century-Old Wooden Casonas:</strong> <span class="text-tealbrand/75" data-i18n="r2_s1_d">Explore traditional naval-carpentry joinery and louvered chaza shutters.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-papagayo/20 text-tealbrand font-bold flex items-center justify-center shrink-0">2</span>
+              <div><strong data-i18n="r2_s2_t">Open-Air Art Galleries & Exhibitions:</strong> <span class="text-tealbrand/75" data-i18n="r2_s2_d">Discover paintings, sculptures, and bohemian studios along the cobblestone curve.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-papagayo/20 text-tealbrand font-bold flex items-center justify-center shrink-0">3</span>
+              <div><strong data-i18n="r2_s3_t">Poetic & Cultural Heritage:</strong> <span class="text-tealbrand/75" data-i18n="r2_s3_d">Learn about poet Numa Pompilio Llona, Antonio Neumane, and iconic former residences.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANEL 3: CERRO SANTA ANA -->
+      <div id="panel-cerro" class="route-panel hidden bg-cream rounded-3xl p-6 sm:p-8 shadow-sm border border-tealbrand/10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden aspect-[16/10] relative bg-gradient-to-b from-skybrand/30 to-iguana/20 border border-skybrand/25">
+            <svg viewBox="0 0 600 375" class="absolute inset-0 w-full h-full">
+              <rect width="600" height="375" fill="#D4EFFA"/>
+              <path d="M50 375 Q 300 130 560 375 Z" fill="#5BBF2A" opacity="0.65"/>
+              <!-- Lighthouse (El Faro) -->
+              <rect x="282" y="70" width="36" height="125" fill="#FFF"/>
+              <rect x="282" y="95" width="36" height="22" fill="#29A9E0"/>
+              <rect x="282" y="140" width="36" height="22" fill="#29A9E0"/>
+              <polygon points="278,70 300,40 322,70" fill="#0A3642"/>
+              <circle cx="300" cy="60" r="6" fill="#F4B942"/>
+              <!-- Colorful Steps -->
+              <rect x="260" y="210" width="80" height="18" fill="#E84D3D" rx="2"/>
+              <rect x="245" y="234" width="110" height="18" fill="#F4B942" rx="2"/>
+              <rect x="230" y="258" width="140" height="18" fill="#29A9E0" rx="2"/>
+              <rect x="215" y="282" width="170" height="18" fill="#FFF" rx="2"/>
+              <rect x="200" y="306" width="200" height="18" fill="#E84D3D" rx="2"/>
+            </svg>
+            <img src="images/cerro-santa-ana.jpg" alt="Cerro Santa Ana y El Faro" class="relative z-10 w-full h-full object-cover" onerror="this.remove()">
+            <span class="absolute z-20 bottom-3 left-3 bg-tealbrand/90 text-white text-xs font-bold px-3 py-1 rounded-lg">🗼 Cerro Santa Ana & El Faro</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold" data-i18n="r3_heading">Cerro Santa Ana Summit</h3>
+          <p class="text-sm sm:text-base text-tealbrand/80" data-i18n="r3_intro">
+            Ascend Guayaquil's historic birthplace effortlessly—complete with colonial fortifications and 360° river vistas.
+          </p>
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-machin/20 text-tealbrand font-bold flex items-center justify-center shrink-0">1</span>
+              <div><strong data-i18n="r3_s1_t">Escalinata Diego Noboa (444 Steps):</strong> <span class="text-tealbrand/75" data-i18n="r3_s1_d">Follow the brightly painted staircase lined with artisan shops, cafés, and plazas.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-machin/20 text-tealbrand font-bold flex items-center justify-center shrink-0">2</span>
+              <div><strong data-i18n="r3_s2_t">Museo Naval "El Fortín" & Chapel:</strong> <span class="text-tealbrand/75" data-i18n="r3_s2_d">Inspect 17th-century cannons that defended the port from pirates and visit the hilltop chapel.</span></div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-machin/20 text-tealbrand font-bold flex items-center justify-center shrink-0">3</span>
+              <div><strong data-i18n="r3_s3_t">El Faro 360° Mirador:</strong> <span class="text-tealbrand/75" data-i18n="r3_s3_d">Look out over Isla Santay, Puerto Santa Ana, and where the Daule & Babahoyo form the Río Guayas.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHOTOSHOOT MODE + END-OF-TOUR QUIZ -->
+  <section id="features" class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-skybrand" data-i18n="feat_eyebrow">Interactive Features</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold" data-i18n="feat_title">Photoshoot Mode & End-of-Tour Quiz</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <!-- PHOTOSHOOT DEMO -->
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-tealbrand/10 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl font-bold flex items-center gap-2">
+              <span>📸</span> <span data-i18n="photo_title">Photoshoot Mode</span>
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-iguana/20 text-tealbrand" data-i18n="photo_try">Interactive Preview</span>
+          </div>
+          <p class="text-sm text-tealbrand/80" data-i18n="photo_desc">
+            At any stop on the tour, launch Photoshoot Mode to switch orientation, apply filters, and pose with your Guayapops.
+          </p>
+
+          <!-- Camera Viewport -->
+          <div class="bg-tealbrand rounded-2xl p-4 flex flex-col items-center justify-center min-h-[300px] relative">
+            <div id="photo-frame" class="relative overflow-hidden rounded-xl border-2 border-white/85 shadow-xl w-full max-w-[340px] aspect-video transition-all duration-300">
+              <div id="photo-scene" class="w-full h-full filter-none transition duration-300 relative">
+                <!-- Built-in SVG La Perla Scene -->
+                <svg viewBox="0 0 600 400" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                  <rect width="600" height="400" fill="#BCE6F9"/>
+                  <circle cx="480" cy="80" r="35" fill="#FFF" opacity="0.7"/>
+                  <rect y="295" width="600" height="105" fill="#D98B5F" opacity="0.55"/>
+                  <circle cx="300" cy="175" r="115" fill="none" stroke="#FFF" stroke-width="7"/>
+                  <circle cx="300" cy="175" r="82" fill="none" stroke="#FFF" stroke-width="3"/>
+                  <circle cx="300" cy="175" r="18" fill="#E84D3D"/>
+                  <line x1="300" y1="175" x2="235" y2="310" stroke="#FFF" stroke-width="8"/>
+                  <line x1="300" y1="175" x2="365" y2="310" stroke="#FFF" stroke-width="8"/>
+                </svg>
+                <img src="images/la-perla.jpg" alt="La Perla Photoshoot" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+
+              <!-- Flash Overlay -->
+              <div id="camera-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+
+              <!-- Stamp & Sticker -->
+              <div class="absolute top-2.5 left-2.5 bg-black/50 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                GUAYAQUIL EN MINIATURA
+              </div>
+              <div class="absolute bottom-2.5 right-2.5 bg-white/95 text-tealbrand px-2.5 py-1 rounded-xl shadow text-xs font-bold flex items-center gap-1.5">
+                <span id="sticker-emoji">🦎</span>
+                <span id="sticker-label">Iguana</span>
+              </div>
+            </div>
+
+            <div id="snap-toast" class="hidden mt-3 text-xs font-bold text-iguana bg-white/10 px-3 py-1 rounded-full" data-i18n="snap_saved">
+              ✨ Snapshot saved to your tour album!
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-tealbrand/70 w-24" data-i18n="ctrl_orient">Orientation:</span>
+              <button onclick="setOrientation('aspect-video', 'max-w-[340px]', this)" class="orient-btn px-3 py-1.5 rounded-lg bg-tealbrand text-white font-bold">16:9</button>
+              <button onclick="setOrientation('aspect-[9/16]', 'max-w-[155px]', this)" class="orient-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold">9:16</button>
+              <button onclick="setOrientation('aspect-square', 'max-w-[230px]', this)" class="orient-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold">1:1</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-tealbrand/70 w-24" data-i18n="ctrl_filter">Filter:</span>
+              <button onclick="setFilter('filter-none', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-tealbrand text-white font-bold" data-i18n="flt_1">Original</button>
+              <button onclick="setFilter('filter-golden', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold">Golden Guayas</button>
+              <button onclick="setFilter('filter-sepia', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold">Sepia 1900</button>
+              <button onclick="setFilter('filter-night', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold" data-i18n="flt_4">Night</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-tealbrand/70 w-24">Guayapop:</span>
+                <button onclick="setSticker('🦎', 'Iguana')" class="px-2.5 py-1.5 rounded-lg bg-cream border border-tealbrand/15 font-bold hover:bg-iguana/15">🦎 Iguana</button>
+                <button onclick="setSticker('🦜', 'Papagayo')" class="px-2.5 py-1.5 rounded-lg bg-cream border border-tealbrand/15 font-bold hover:bg-papagayo/15">🦜 Papagayo</button>
+                <button onclick="setSticker('🐒', 'Mono Machín')" class="px-2.5 py-1.5 rounded-lg bg-cream border border-tealbrand/15 font-bold hover:bg-machin/15">🐒 Machín</button>
+              </div>
+              <button onclick="snapDemoPhoto()" class="px-4 py-2 rounded-full bg-papagayo text-white font-bold shadow hover:opacity-95 transition" data-i18n="snap_btn">
+                📸 Snap Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ DEMO -->
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-tealbrand/10 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl font-bold flex items-center gap-2">
+              <span>🏆</span> <span data-i18n="quiz_title">End-of-Tour Quiz</span>
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-skybrand/20 text-tealbrand" data-i18n="quiz_badge">Sample Question</span>
+          </div>
+          <p class="text-sm text-tealbrand/80" data-i18n="quiz_desc">
+            Wrap up your virtual journey with a quiz testing everything you learned along the three routes.
+          </p>
+
+          <div class="bg-cream rounded-2xl p-6 border border-tealbrand/10 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-skybrand" data-i18n="quiz_q_label">Question 7 of 10 • Cerro Santa Ana</p>
+            <h4 class="font-display text-lg sm:text-xl font-bold text-tealbrand" data-i18n="quiz_q_text">
+              How many steps make up the famous climb up Cerro Santa Ana?
+            </h4>
+
+            <div class="space-y-2.5">
+              <button onclick="answerQuiz(false, this)" class="quiz-opt w-full text-left px-4 py-3 rounded-xl bg-white border border-tealbrand/15 font-semibold text-sm hover:border-tealbrand/40 transition" data-i18n="quiz_a1">
+                A) 200 steps
+              </button>
+              <button onclick="answerQuiz(true, this)" class="quiz-opt w-full text-left px-4 py-3 rounded-xl bg-white border border-tealbrand/15 font-semibold text-sm hover:border-tealbrand/40 transition" data-i18n="quiz_a2">
+                B) 444 steps
+              </button>
+              <button onclick="answerQuiz(false, this)" class="quiz-opt w-full text-left px-4 py-3 rounded-xl bg-white border border-tealbrand/15 font-semibold text-sm hover:border-tealbrand/40 transition" data-i18n="quiz_a3">
+                C) 1,000 steps
+              </button>
+            </div>
+
+            <div id="quiz-feedback" class="hidden text-sm font-semibold p-3 rounded-xl"></div>
+          </div>
+
+          <div class="rounded-2xl bg-tealbrand text-white p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl shrink-0">🎖️</div>
+            <div>
+              <p class="font-display font-bold text-sm" data-i18n="quiz_reward_t">Completion Reward: Master of the Río Guayas</p>
+              <p class="text-xs text-white/75" data-i18n="quiz_reward_d">Pass the quiz to unlock your digital certificate and exclusive photo frames!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING PACKAGES -->
+  <section id="pricing" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-skybrand" data-i18n="price_eyebrow">Paid Digital Packages</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold" data-i18n="price_title">Choose Your Río Guayas VR Pass</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        <div class="bg-cream rounded-3xl p-7 border border-tealbrand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold" data-i18n="p1_name">Explorer Digital Pass</h3>
+            <p class="font-display text-4xl font-bold">$5.99 <span class="text-sm font-sans font-medium text-tealbrand/60">USD</span></p>
+            <ul class="space-y-2.5 text-sm text-tealbrand/85">
+              <li>✓ <span data-i18n="p_f1">Full 3-Route VR Tour</span></li>
+              <li>✓ <span data-i18n="p_f2">Illustrated Digital Booklet</span></li>
+              <li>✓ <span data-i18n="p_f3">Guayapops + Photoshoot Mode</span></li>
+              <li>✓ <span data-i18n="p_f4">End-of-Tour Quiz & Certificate</span></li>
+            </ul>
+          </div>
+          <button onclick="openModal('p1')" class="w-full py-3 rounded-full border-2 border-tealbrand font-bold text-sm hover:bg-tealbrand hover:text-white transition" data-i18n="p_btn1">
+            Get Explorer Pass
+          </button>
+        </div>
+
+        <div class="bg-tealbrand text-white rounded-3xl p-7 shadow-xl ring-4 ring-skybrand/30 flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-skybrand text-white text-xs font-bold px-3.5 py-1 rounded-full shadow" data-i18n="p2_badge">
+            Most Popular
+          </span>
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold" data-i18n="p2_name">Guayapop Collector Pack</h3>
+            <p class="font-display text-4xl font-bold">$12.99 <span class="text-sm font-sans font-medium text-white/60">USD</span></p>
+            <ul class="space-y-2.5 text-sm text-white/90">
+              <li>✓ <span data-i18n="p_f1">Full 3-Route VR Tour</span></li>
+              <li>✓ <span data-i18n="p_f2">Illustrated Digital Booklet</span></li>
+              <li>✓ <span data-i18n="p2_f3">All Filter Packs + Night Mode</span></li>
+              <li>✓ <span data-i18n="p2_f4">HD Guayapop Postcards & Frames</span></li>
+            </ul>
+          </div>
+          <button onclick="openModal('p2')" class="w-full py-3 rounded-full bg-skybrand text-white font-bold text-sm hover:bg-skybrand/90 transition shadow" data-i18n="p_btn2">
+            Get Collector Pack
+          </button>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-7 border border-tealbrand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold" data-i18n="p3_name">Classroom / Group Pack</h3>
+            <p class="font-display text-4xl font-bold">$39.99 <span class="text-sm font-sans font-medium text-tealbrand/60">USD</span></p>
+            <ul class="space-y-2.5 text-sm text-tealbrand/85">
+              <li>✓ <span data-i18n="p3_f1">25 Student / Group Passes</span></li>
+              <li>✓ <span data-i18n="p_f2">Illustrated Digital Booklet</span></li>
+              <li>✓ <span data-i18n="p3_f2">Educator Quiz Answer Guide</span></li>
+              <li>✓ <span data-i18n="p3_f3">Bilingual ES / EN Support</span></li>
+            </ul>
+          </div>
+          <button onclick="openModal('p3')" class="w-full py-3 rounded-full border-2 border-tealbrand font-bold text-sm hover:bg-tealbrand hover:text-white transition" data-i18n="p_btn3">
+            Request Group Pack
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ & FOOTER -->
+  <section class="py-16 bg-cream border-t border-tealbrand/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-4">
+      <h2 class="font-display text-3xl font-bold text-center mb-8" data-i18n="faq_title">Frequently Asked Questions</h2>
+
+      <details class="group rounded-2xl bg-white p-5 border border-tealbrand/10" open>
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          <span data-i18n="faq_1_q">What do I receive right after purchasing?</span>
+          <span class="transition group-open:rotate-180">▾</span>
+        </summary>
+        <p class="text-sm text-tealbrand/80 mt-3" data-i18n="faq_1_a">
+          You receive instant access to the Río Guayas VR Simulation plus the Digital Booklet highlighting every major spot along Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana.
+        </p>
+      </details>
+
+      <details class="group rounded-2xl bg-white p-5 border border-tealbrand/10">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          <span data-i18n="faq_2_q">Do I need a VR headset?</span>
+          <span class="transition group-open:rotate-180">▾</span>
+        </summary>
+        <p class="text-sm text-tealbrand/80 mt-3" data-i18n="faq_2_a">
+          No! While built for VR headsets, you can also explore smoothly on any smartphone, tablet, or computer.
+        </p>
+      </details>
+
+      <details class="group rounded-2xl bg-white p-5 border border-tealbrand/10">
+        <summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+          <span data-i18n="faq_3_q">Can I switch between English and Spanish?</span>
+          <span class="transition group-open:rotate-180">▾</span>
+        </summary>
+        <p class="text-sm text-tealbrand/80 mt-3" data-i18n="faq_3_a">
+          Yes! Both Spanish and English are included across the tour, booklet, photoshoot mode, and final quiz.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="bg-tealbrand text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="font-display font-bold">GUAYAQUIL EN MINIATURA • Ruta Río Guayas VR</div>
+      <div class="text-white/70 text-xs" data-i18n="footer_copy">© 2026 Guayaquil en Miniatura. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- PACKAGE CHECKOUT / ACCESS MODAL -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-tealbrand/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative space-y-5 border border-tealbrand/10">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-tealbrand font-bold hover:bg-tealbrand/10">✕</button>
+      <div class="space-y-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-skybrand" data-i18n="mod_eyebrow">Digital Package Access</span>
+        <h3 id="modal-plan-title" class="font-display text-2xl font-bold text-tealbrand">Explorer Digital Pass</h3>
+        <p id="modal-plan-price" class="font-display text-xl font-bold text-skybrand">$5.99 USD</p>
+      </div>
+      <p class="text-sm text-tealbrand/80" data-i18n="mod_desc">
+        Includes full access to the 3-route Río Guayas VR simulation, the illustrated Digital Booklet, Guayapops, Photoshoot Mode, and the End-of-Tour Quiz.
+      </p>
+      <!-- Replace the href below with your Stripe / PayPhone / WhatsApp link when live -->
+      <a id="modal-whatsapp-link" href="https://wa.me/593963144680" target="_blank" class="block w-full text-center py-3.5 rounded-full bg-tealbrand text-white font-bold text-sm hover:bg-tealbrand/90 transition shadow" data-i18n="mod_btn">
+        Continue to Checkout / Reserve Access
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_route: "The Route",
+        nav_booklet: "Digital Booklet",
+        nav_guayapops: "Guayapops",
+        nav_features: "Photoshoot & Quiz",
+        nav_pricing: "Packages",
+        nav_cta: "Get VR Pass",
+        hero_badge: "VR Simulation • Río Guayas Route",
+        hero_title: "Experience the Río Guayas Route in Virtual Reality.",
+        hero_subtitle: "Unlock a complete digital package featuring Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana—complete with an illustrated tourist booklet, collectible Guayapops, custom photoshoots, and a final quiz.",
+        hero_cta_primary: "Get the Digital Package",
+        hero_cta_secondary: "Try Interactive Demo",
+        trust_1: "3 Iconic Routes",
+        trust_2: "Digital Booklet Included",
+        trust_3: "Photoshoot + Filters",
+        trust_4: "End-of-Tour Quiz",
+        hero_hud_stop: "Hemiciclo de la Rotonda • Malecón 2000",
+        hero_hud_cam: "Photoshoot Ready",
+        hero_hud_pop: "Guayapop Highlight",
+        hero_hud_text: "\"Welcome to Malecón 2000! Snap a photo here or explore the museums along the river.\"",
+        booklet_tag: "Included With Package",
+        booklet_cover_t: "Río Guayas Route Official Booklet",
+        booklet_cover_d: "Your curated illustrated guide to every monument, museum, and exhibition along all 3 routes.",
+        booklet_eyebrow: "Unlock Upon Purchase",
+        booklet_title: "Includes a Curated Digital Booklet of Guayaquil’s Top Landmarks",
+        booklet_desc: "Once you purchase the digital package, you immediately unlock our companion booklet showcasing the most significant tourist spots, museums, and exhibitions across Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana—designed to guide your VR journey and help you ace the final quiz.",
+        bk_f1_t: "Stop-by-Stop Route Maps",
+        bk_f1_d: "Never miss a museum, exhibition, or hidden plaza.",
+        bk_f2_t: "Cultural & Historical Notes",
+        bk_f2_d: "Quick-read stories behind each iconic monument.",
+        guaya_eyebrow: "Guayaquil en Miniatura",
+        guaya_title: "Accompanied by Small \"Guayapops\"",
+        guaya_subtitle: "Three miniature native companions pop up along every route to highlight museums, share fun facts, and join your virtual photoshoots.",
+        m1_name: "Iguana",
+        m1_desc: "Highlights riverfront landmarks like Paseo de los Presidentes, La Rotonda, La Perla, and Museo en Miniatura.",
+        m2_name: "Papagayo",
+        m2_desc: "Guides you along Numa Pompilio Llona Street's open-air art galleries, colorful wooden homes, and exhibitions.",
+        m3_name: "Mono Machín",
+        m3_desc: "Leads you up the 444 steps to Museo Naval \"El Fortín\", hilltop chapels, and the 360° summit at El Faro.",
+        route_eyebrow: "Three Iconic Destinations",
+        route_title: "Explore the Río Guayas Route",
+        route_subtitle: "Select each route segment below to preview the representative landmarks, museums, and exhibitions.",
+        tab_1: "1. Malecón 2000",
+        tab_2: "2. Numa Pompilio Llona St.",
+        tab_3: "3. Cerro Santa Ana",
+        r1_heading: "Malecón 2000 Waterfront",
+        r1_intro: "Stroll along Guayaquil's 2.5 km riverside boardwalk packed with monuments, museums, and panoramic river views.",
+        r1_s1_t: "Paseo de los Presidentes & Torre Mirador:",
+        r1_s1_d: "Bronze presidential statues and an elevated lookout tower over the Guayas River.",
+        r1_s2_t: "Hemiciclo de la Rotonda:",
+        r1_s2_d: "Marble colonnade commemorating the 1822 Bolívar & San Martín meeting.",
+        r1_s3_t: "Museo en Miniatura & MAAC:",
+        r1_s3_d: "Historical dioramas of Guayaquil plus pre-Columbian & contemporary art exhibitions.",
+        r1_s4_t: "La Perla Observation Wheel:",
+        r1_s4_d: "Enjoy a virtual ride 57 meters above the waterfront.",
+        r2_heading: "Numa Pompilio Llona Street (Las Peñas)",
+        r2_intro: "Step into Guayaquil's oldest and most artistic neighborhood, rebuilt after the Great Fire by master ship carpenters.",
+        r2_s1_t: "Century-Old Wooden Casonas:",
+        r2_s1_d: "Explore traditional naval-carpentry joinery and louvered chaza shutters.",
+        r2_s2_t: "Open-Air Art Galleries & Exhibitions:",
+        r2_s2_d: "Discover paintings, sculptures, and bohemian studios along the cobblestone curve.",
+        r2_s3_t: "Poetic & Cultural Heritage:",
+        r2_s3_d: "Learn about poet Numa Pompilio Llona, Antonio Neumane, and iconic former residences.",
+        r3_heading: "Cerro Santa Ana Summit",
+        r3_intro: "Ascend Guayaquil's historic birthplace effortlessly—complete with colonial fortifications and 360° river vistas.",
+        r3_s1_t: "Escalinata Diego Noboa (444 Steps):",
+        r3_s1_d: "Follow the brightly painted staircase lined with artisan shops, cafés, and plazas.",
+        r3_s2_t: "Museo Naval \"El Fortín\" & Chapel:",
+        r3_s2_d: "Inspect 17th-century cannons that defended the port from pirates and visit the hilltop chapel.",
+        r3_s3_t: "El Faro 360° Mirador:",
+        r3_s3_d: "Look out over Isla Santay, Puerto Santa Ana, and where the Daule & Babahoyo form the Río Guayas.",
+        feat_eyebrow: "Interactive Features",
+        feat_title: "Photoshoot Mode & End-of-Tour Quiz",
+        photo_title: "Photoshoot Mode",
+        photo_try: "Interactive Preview",
+        photo_desc: "At any stop on the tour, launch Photoshoot Mode to switch orientation, apply filters, and pose with your Guayapops.",
+        ctrl_orient: "Orientation:",
+        ctrl_filter: "Filter:",
+        flt_1: "Original",
+        flt_4: "Night",
+        snap_btn: "📸 Snap Photo",
+        snap_saved: "✨ Snapshot saved to your demo album!",
+        quiz_title: "End-of-Tour Quiz",
+        quiz_badge: "Sample Question",
+        quiz_desc: "Wrap up your virtual journey with a quiz testing everything you learned along the three routes.",
+        quiz_q_label: "Question 7 of 10 • Cerro Santa Ana",
+        quiz_q_text: "How many steps make up the famous climb up Cerro Santa Ana?",
+        quiz_a1: "A) 200 steps",
+        quiz_a2: "B) 444 steps",
+        quiz_a3: "C) 1,000 steps",
+        quiz_reward_t: "Completion Reward: Master of the Río Guayas",
+        quiz_reward_d: "Pass the quiz to unlock your digital certificate and exclusive photo frames!",
+        price_eyebrow: "Paid Digital Packages",
+        price_title: "Choose Your Río Guayas VR Pass",
+        p1_name: "Explorer Digital Pass",
+        p2_badge: "Most Popular",
+        p2_name: "Guayapop Collector Pack",
+        p3_name: "Classroom / Group Pack",
+        p_f1: "Full 3-Route VR Tour",
+        p_f2: "Illustrated Digital Booklet",
+        p_f3: "Guayapops + Photoshoot Mode",
+        p_f4: "End-of-Tour Quiz & Certificate",
+        p2_f3: "All Filter Packs + Night Mode",
+        p2_f4: "HD Guayapop Postcards & Frames",
+        p3_f1: "25 Student / Group Passes",
+        p3_f2: "Educator Quiz Answer Guide",
+        p3_f3: "Bilingual ES / EN Support",
+        p_btn1: "Get Explorer Pass",
+        p_btn2: "Get Collector Pack",
+        p_btn3: "Request Group Pack",
+        faq_title: "Frequently Asked Questions",
+        faq_1_q: "What do I receive right after purchasing?",
+        faq_1_a: "You receive instant access to the Río Guayas VR Simulation plus the Digital Booklet highlighting every major spot along Malecón 2000, Numa Pompilio Llona Street, and Cerro Santa Ana.",
+        faq_2_q: "Do I need a VR headset?",
+        faq_2_a: "No! While built for VR headsets, you can also explore smoothly on any smartphone, tablet, or computer.",
+        faq_3_q: "Can I switch between English and Spanish?",
+        faq_3_a: "Yes! Both Spanish and English are included across the tour, booklet, photoshoot mode, and final quiz.",
+        footer_copy: "© 2026 Guayaquil en Miniatura. All rights reserved.",
+        mod_eyebrow: "Digital Package Access",
+        mod_desc: "Includes full access to the 3-route Río Guayas VR simulation, the illustrated Digital Booklet, Guayapops, Photoshoot Mode, and the End-of-Tour Quiz.",
+        mod_btn: "Continue to Checkout / Reserve Access",
+        quiz_correct: "✅ Correct! All 444 numbered steps lead up to El Faro at the top of Cerro Santa Ana.",
+        quiz_wrong: "❌ Not quite! Hint: Mono Machín counts 444 colorful steps along Escalinata Diego Noboa."
+      },
+      es: {
+        nav_route: "La Ruta",
+        nav_booklet: "Booklet Digital",
+        nav_guayapops: "Guayapops",
+        nav_features: "Photoshoot y Quiz",
+        nav_pricing: "Paquetes",
+        nav_cta: "Obtener Pase VR",
+        hero_badge: "Simulación VR • Ruta del Río Guayas",
+        hero_title: "Vive la Ruta del Río Guayas en Realidad Virtual.",
+        hero_subtitle: "Adquiere un paquete digital completo por el Malecón 2000, la calle Numa Pompilio Llona y el Cerro Santa Ana—con booklet turístico ilustrado, pequeños guayapops, modo photoshoot y un quiz final.",
+        hero_cta_primary: "Adquirir Paquete Digital",
+        hero_cta_secondary: "Probar Demo Interactivo",
+        trust_1: "3 Rutas Icónicas",
+        trust_2: "Incluye Booklet Digital",
+        trust_3: "Photoshoot + Filtros",
+        trust_4: "Quiz al Final",
+        hero_hud_stop: "Hemiciclo de la Rotonda • Malecón 2000",
+        hero_hud_cam: "Listo para Fotos",
+        hero_hud_pop: "Cápsula Guayapop",
+        hero_hud_text: "\"¡Bienvenido al Malecón 2000! Tómate una foto aquí o descubre los museos junto al río.\"",
+        booklet_tag: "Incluido en tu Paquete",
+        booklet_cover_t: "Booklet Oficial Ruta Río Guayas",
+        booklet_cover_d: "Tu guía ilustrada con los monumentos, museos y exhibiciones más importantes de las 3 rutas.",
+        booklet_eyebrow: "Se Desbloquea al Comprar",
+        booklet_title: "Incluye un Booklet Digital con los Puntos Turísticos Más Significativos",
+        booklet_desc: "Al pagar el paquete digital obtienes acceso inmediato a nuestro booklet con los puntos más representativos del Malecón 2000, la calle Numa Pompilio Llona y el Cerro Santa Ana—pensado para guiarte en realidad virtual y ayudarte a superar el quiz final.",
+        bk_f1_t: "Mapas Paso a Paso",
+        bk_f1_d: "No te pierdas ningún museo, exhibición ni mirador.",
+        bk_f2_t: "Reseñas Históricas",
+        bk_f2_d: "Historias breves detrás de cada monumento icónico.",
+        guaya_eyebrow: "Guayaquil en Miniatura",
+        guaya_title: "Acompañado por Pequeños \"Guayapops\"",
+        guaya_subtitle: "Tres compañeros en miniatura aparecen a lo largo de cada ruta para destacar museos, compartir datos curiosos y posar en tus fotos.",
+        m1_name: "Iguana",
+        m1_desc: "Destaca puntos del malecón como el Paseo de los Presidentes, La Rotonda, La Perla y el Museo en Miniatura.",
+        m2_name: "Papagayo",
+        m2_desc: "Te guía por las galerías de arte al aire libre, casonas de madera y exhibiciones de la calle Numa Pompilio Llona.",
+        m3_name: "Mono Machín",
+        m3_desc: "Sube contigo los 444 escalones hasta el Museo Naval \"El Fortín\", la capilla y el mirador 360° en El Faro.",
+        route_eyebrow: "Tres Destinos Icónicos",
+        route_title: "Explora la Ruta del Río Guayas",
+        route_subtitle: "Selecciona cada tramo para conocer los monumentos, museos y exhibiciones representativas de cada ruta.",
+        tab_1: "1. Malecón 2000",
+        tab_2: "2. Calle Numa Pompilio Llona",
+        tab_3: "3. Cerro Santa Ana",
+        r1_heading: "Malecón 2000 frente al Río",
+        r1_intro: "Recorre los 2.5 km del malecón emblemático de Guayaquil lleno de monumentos, museos y miradores al Río Guayas.",
+        r1_s1_t: "Paseo de los Presidentes y Torre Mirador:",
+        r1_s1_d: "Estatuas de bronce y torre mirador con vista panorámica del río.",
+        r1_s2_t: "Hemiciclo de la Rotonda:",
+        r1_s2_d: "Monumento de mármol que conmemora el encuentro de Bolívar y San Martín en 1822.",
+        r1_s3_t: "Museo en Miniatura y MAAC:",
+        r1_s3_d: "Maquetas históricas de Guayaquil junto a exhibiciones precolombinas y de arte contemporáneo.",
+        r1_s4_t: "Rueda Moscovita La Perla:",
+        r1_s4_d: "Disfruta una vista virtual a 57 metros sobre el malecón.",
+        r2_heading: "Calle Numa Pompilio Llona (Las Peñas)",
+        r2_intro: "Adéntrate en el barrio más antiguo y artístico de Guayaquil, reconstruido tras los grandes incendios por carpinteros navales.",
+        r2_s1_t: "Casonas Centenarias de Madera:",
+        r2_s1_d: "Observa técnicas tradicionales de carpintería naval y ventanas de chaza.",
+        r2_s2_t: "Galerías de Arte y Exhibiciones:",
+        r2_s2_d: "Recorre pinturas, esculturas y estudios bohemios sobre los adoquines.",
+        r2_s3_t: "Legado Poético y Cultural:",
+        r2_s3_d: "Conoce al poeta Numa Pompilio Llona, Antonio Neumane y célebres residencias históricas.",
+        r3_heading: "Cima del Cerro Santa Ana",
+        r3_intro: "Asciende al lugar donde nació Guayaquil sin cansarte, entre fortificaciones coloniales y miradores de 360°.",
+        r3_s1_t: "Escalinata Diego Noboa (444 Escalones):",
+        r3_s1_d: "Recorre la escalinata colorida llena de artesanías, cafés y plazoletas.",
+        r3_s2_t: "Museo Naval \"El Fortín\" y Capilla:",
+        r3_s2_d: "Observa los cañones del siglo XVII que defendían el puerto de piratas y visita su capilla.",
+        r3_s3_t: "Mirador El Faro 360°:",
+        r3_s3_d: "Contempla la Isla Santay, Puerto Santa Ana y la unión del Daule y Babahoyo formando el Río Guayas.",
+        feat_eyebrow: "Funciones Interactivas",
+        feat_title: "Modo Photoshoot y Quiz al Final del Recorrido",
+        photo_title: "Modo Photoshoot",
+        photo_try: "Prueba Interactiva",
+        photo_desc: "En cualquier parada del recorrido puedes tomar fotos, cambiar la orientación, aplicar filtros y posar con los guayapops.",
+        ctrl_orient: "Orientación:",
+        ctrl_filter: "Filtro:",
+        flt_1: "Original",
+        flt_4: "Nocturno",
+        snap_btn: "📸 Tomar Foto",
+        snap_saved: "✨ ¡Foto guardada en tu álbum de prueba!",
+        quiz_title: "Quiz al Final del Tour",
+        quiz_badge: "Pregunta de Ejemplo",
+        quiz_desc: "Al terminar el recorrido virtual, responde un quiz sobre todo lo que aprendiste en las tres rutas.",
+        quiz_q_label: "Pregunta 7 de 10 • Cerro Santa Ana",
+        quiz_q_text: "¿Cuántos escalones conforman la famosa subida al Cerro Santa Ana?",
+        quiz_a1: "A) 200 escalones",
+        quiz_a2: "B) 444 escalones",
+        quiz_a3: "C) 1,000 escalones",
+        quiz_reward_t: "Recompensa: Maestro del Río Guayas",
+        quiz_reward_d: "¡Supera el quiz para desbloquear tu certificado digital y marcos exclusivos!",
+        price_eyebrow: "Paquetes Digitales",
+        price_title: "Elige tu Pase VR Ruta Río Guayas",
+        p1_name: "Pase Digital Explorador",
+        p2_badge: "Más Popular",
+        p2_name: "Pack Coleccionista Guayapop",
+        p3_name: "Pack Escolar / Grupal",
+        p_f1: "Tour VR Completo (3 Rutas)",
+        p_f2: "Booklet Digital Ilustrado",
+        p_f3: "Guayapops + Modo Photoshoot",
+        p_f4: "Quiz Final y Certificado",
+        p2_f3: "Todos los Filtros + Modo Nocturno",
+        p2_f4: "Postales HD y Marcos Guayapop",
+        p3_f1: "25 Accesos para Estudiantes",
+        p3_f2: "Guía de Respuestas para Docentes",
+        p3_f3: "Soporte Bilingüe ES / EN",
+        p_btn1: "Adquirir Pase Explorador",
+        p_btn2: "Obtener Pack Coleccionista",
+        p_btn3: "Solicitar Pack Grupal",
+        faq_title: "Preguntas Frecuentes",
+        faq_1_q: "¿Qué recibo inmediatamente después de pagar?",
+        faq_1_a: "Obtienes acceso inmediato a la simulación VR por la Ruta del Río Guayas y al Booklet Digital con los puntos turísticos más importantes del Malecón 2000, la calle Numa Pompilio Llona y el Cerro Santa Ana.",
+        faq_2_q: "¿Necesito gafas de realidad virtual?",
+        faq_2_a: "¡No! Aunque está diseñado para visores VR, también puedes recorrerlo desde tu celular, tablet o computadora.",
+        faq_3_q: "¿Puedo cambiar entre español e inglés?",
+        faq_3_a: "Sí. Incluye español e inglés en todo el recorrido, el booklet, el modo photoshoot y el quiz final.",
+        footer_copy: "© 2026 Guayaquil en Miniatura. Todos los derechos reservados.",
+        mod_eyebrow: "Acceso al Paquete Digital",
+        mod_desc: "Incluye acceso completo a la simulación VR por las 3 rutas del Río Guayas, el Booklet Digital ilustrado, los Guayapops, el Modo Photoshoot y el Quiz Final.",
+        mod_btn: "Continuar al Pago / Reservar Acceso",
+        quiz_correct: "✅ ¡Correcto! Son 444 escalones numerados hasta llegar a El Faro en la cima del Cerro Santa Ana.",
+        quiz_wrong: "❌ ¡Casi! Pista: El Mono Machín cuenta 444 escalones coloridos en la Escalinata Diego Noboa."
+      }
+    };
+
+    let currentLang = 'en';
+    let lastQuizChoice = null;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnEn = document.getElementById('btn-en');
+      const btnEs = document.getElementById('btn-es');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-tealbrand text-white transition';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-tealbrand hover:bg-tealbrand/10 transition';
+      } else {
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-tealbrand text-white transition';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-tealbrand hover:bg-tealbrand/10 transition';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      if (lastQuizChoice !== null && !fb.classList.contains('hidden')) {
+        fb.textContent = lastQuizChoice ? translations[lang].quiz_correct : translations[lang].quiz_wrong;
+      }
+    }
+
+    function showRoute(id) {
+      document.querySelectorAll('.route-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + id).classList.remove('hidden');
+
+      document.querySelectorAll('.route-tab').forEach(btn => {
+        btn.className = 'route-tab px-5 py-2.5 rounded-full font-bold text-sm bg-cream text-tealbrand border border-tealbrand/15 hover:bg-cream/70 transition';
+      });
+      document.getElementById('tab-' + id).className = 'route-tab px-5 py-2.5 rounded-full font-bold text-sm bg-tealbrand text-white shadow transition';
+    }
+
+    function setOrientation(aspectClass, widthClass, btn) {
+      const frame = document.getElementById('photo-frame');
+      frame.classList.remove('aspect-video', 'aspect-[9/16]', 'aspect-square', 'max-w-[340px]', 'max-w-[155px]', 'max-w-[230px]');
+      frame.classList.add(aspectClass, widthClass);
+
+      document.querySelectorAll('.orient-btn').forEach(b => {
+        b.className = 'orient-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold';
+      });
+      btn.className = 'orient-btn px-3 py-1.5 rounded-lg bg-tealbrand text-white font-bold';
+    }
+
+    function setFilter(filterClass, btn) {
+      const scene = document.getElementById('photo-scene');
+      scene.classList.remove('filter-none', 'filter-golden', 'filter-sepia', 'filter-night');
+      scene.classList.add(filterClass);
+
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3 py-1.5 rounded-lg bg-cream text-tealbrand border border-tealbrand/15 font-bold';
+      });
+      btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-tealbrand text-white font-bold';
+    }
+
+    function setSticker(emoji, label) {
+      document.getElementById('sticker-emoji').textContent = emoji;
+      document.getElementById('sticker-label').textContent = label;
+    }
+
+    function snapDemoPhoto() {
+      const flash = document.getElementById('camera-flash');
+      flash.classList.remove('flash-active');
+      void flash.offsetWidth;
+      flash.classList.add('flash-active');
+
+      const toast = document.getElementById('snap-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function answerQuiz(isCorrect, btn) {
+      lastQuizChoice = isCorrect;
+      document.querySelectorAll('.quiz-opt').forEach(b => {
+        b.className = 'quiz-opt w-full text-left px-4 py-3 rounded-xl bg-white border border-tealbrand/15 font-semibold text-sm hover:border-tealbrand/40 transition';
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden', 'bg-iguana/20', 'bg-papagayo/15', 'text-tealbrand');
+
+      if (isCorrect) {
+        btn.className = 'quiz-opt w-full text-left px-4 py-3 rounded-xl border-2 border-iguana bg-iguana/15 font-bold text-sm';
+        fb.classList.add('bg-iguana/20', 'text-tealbrand');
+        fb.textContent = translations[currentLang].quiz_correct;
+      } else {
+        btn.className = 'quiz-opt w-full text-left px-4 py-3 rounded-xl border-2 border-papagayo bg-papagayo/10 font-bold text-sm';
+        fb.classList.add('bg-papagayo/15', 'text-tealbrand');
+        fb.textContent = translations[currentLang].quiz_wrong;
+      }
+    }
+
+    const plans = {
+      p1: { price: '$5.99 USD', key: 'p1_name' },
+      p2: { price: '$12.99 USD', key: 'p2_name' },
+      p3: { price: '$39.99 USD', key: 'p3_name' }
+    };
+
+    function openModal(planId) {
+      const p = plans[planId];
+        const planTitle = translations[currentLang][p.key];
+        const phone = "963144680";
+      document.getElementById('modal-plan-title').textContent = translations[currentLang][p.key];
+      document.getElementById('modal-plan-price').textContent = p.price;
+      const message = currentLang === 'es'
+          ? `Hola, me interesa reservar el paquete "${planTitle}" (${p.price}) de Ruta Río Guayas VR.`
+          : `Hi! I'd like to reserve the "${planTitle}" (${p.price}) for Ruta Río Guayas VR.`;
+
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      const waLink = document.getElementById('modal-whatsapp-link');
+      if (waLink) {
+      waLink.setAttribute('href', waUrl);
+         }
+
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
